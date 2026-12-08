@@ -48,7 +48,7 @@ REGION_COLORS = {
     "national_capital": (225,  56,  51),  # #E13833
     "southeast":        (199,  57, 119),  # #C73977
     "midwest":          (255, 255,   0),  # #FFFF00
-    "southwest":        (128,   0, 128),  # #800080
+    "southwest":        ( 28,  28,  28),  # #1C1C1C (original black ink, matches bibe)
     "rocky_mountain":   (218, 165,  32),  # #DAA520
     "western":          (  0, 158,  84),  # #009E54
     "pacific_nw_ak":    (  0,   0, 139),  # #00008B
@@ -61,6 +61,9 @@ PARK_REGION = {
     "voya": "midwest",          # Voyageurs, MN
     # Southwest (TX, NM, OK, AR, LA)
     "bibe": "southwest",        # Big Bend, TX
+    "gumo": "southwest",        # Guadalupe Mountains, TX
+    "cave": "southwest",        # Carlsbad Caverns, NM
+    "whsa": "southwest",        # White Sands, NM
     # Rocky Mountain (MT, WY, CO, UT, ND, SD, NE, KS)
     "glac": "rocky_mountain",   # Glacier, MT
     "grte": "rocky_mountain",   # Grand Teton, WY

@@ -184,5 +184,23 @@
     "date": "2026-10-10",
     "cancellationImage": "img/cancellations/20261010-jotr.png",
     "visitImage": "../img/visits/20261010-jotr.jpeg"
+  },
+  {
+    "parkCode": "whsa",
+    "date": "2026-12-05",
+    "cancellationImage": "img/cancellations/20261205-whsa.png",
+    "visitImage": "../img/visits/20261205-whsa.jpg"
+  },
+  {
+    "parkCode": "cave",
+    "date": "2026-12-06",
+    "cancellationImage": "img/cancellations/20261206-cave.png",
+    "visitImage": "../img/visits/20261206-cave.jpg"
+  },
+  {
+    "parkCode": "gumo",
+    "date": "2026-12-07",
+    "cancellationImage": "img/cancellations/20261207-gumo.png",
+    "visitImage": "../img/visits/20261207-gumo.jpg"
   }
 ]

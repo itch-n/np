@@ -133,15 +133,15 @@ NPS passport regional colours:
 
 | Region | Colour | Hex |
 |---|---|---|
-| North Atlantic | Brown | `#D9822B` |
+| North Atlantic | Brown | `#A0522D` |
 | Mid-Atlantic | Light Blue | `#9BCBEB` |
 | National Capital | Red | `#E13833` |
 | Southeast | Pink | `#C73977` |
-| Midwest | Orange | `#F4A836` |
-| Southwest | Tan | `#C2B5B2` |
-| Rocky Mountain | Yellow | `#E8B833` |
+| Midwest | Yellow | `#FFFF00` |
+| Southwest | Black | `#1C1C1C` |
+| Rocky Mountain | Gold | `#DAA520` |
 | Western | Green | `#009E54` |
-| Pacific NW & Alaska | Blue | `#00A3E0` |
+| Pacific NW & Alaska | Dark Blue | `#00008B` |
 
 ### 3. Add the visit photo
 
