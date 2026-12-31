@@ -35,11 +35,20 @@ export function createTooltip() {
   return {tooltip, tipImg, tipName, tipDates};
 }
 
+let showToken = 0;
+
 /**
- * Shows tooltip with park information
+ * Shows tooltip with park information. Resolves false if a newer hover or a hide
+ * superseded it while the emblem was decoding, so callers can skip positioning.
  */
-export function showTooltip(tooltip, tipImg, tipName, tipDates, parkData, visits) {
+export async function showTooltip(tooltip, tipImg, tipName, tipDates, parkData, visits) {
+  // Swapping src on a visible img keeps painting the previous emblem until the new one
+  // decodes, so stay hidden until it's ready.
+  const token = ++showToken;
   tipImg.attr('src', `img/np/${parkData.parkCode}.png`);
+  await tipImg.node().decode().catch(() => {});
+  if (token !== showToken) return false;
+
   tipName.text(`${shortenParkName(parkData.name)}, ${parkData.state}`);
 
   const parkVisits = (visits || [])
@@ -55,6 +64,7 @@ export function showTooltip(tooltip, tipImg, tipName, tipDates, parkData, visits
   }
 
   tooltip.style('display', 'block');
+  return true;
 }
 
 /**
@@ -73,6 +83,7 @@ export async function positionTooltip(tooltip, element, padding = 0) {
  * Hides tooltip
  */
 export function hideTooltip(tooltip) {
+  showToken++;
   tooltip.style('display', 'none');
 }
 
@@ -86,9 +97,9 @@ export function hideTooltip(tooltip) {
 export function setupMouseInteractions(images, tooltip, tipImg, tipName, tipDates, visits, touchState) {
   images
     .on('mouseover', async (event, d) => {
-      if (!touchState.active) {
-        showTooltip(tooltip, tipImg, tipName, tipDates, d, visits);
-        await positionTooltip(tooltip, event.currentTarget);
+      const target = event.currentTarget; // null once dispatch ends, so grab it before awaiting
+      if (!touchState.active && await showTooltip(tooltip, tipImg, tipName, tipDates, d, visits)) {
+        await positionTooltip(tooltip, target);
       }
     })
     .on('mouseout', () => {
@@ -131,10 +142,8 @@ export function setupTouchInteractions(images, tooltip, tipImg, tipName, tipDate
     const y = +currentImage.attr('y') + (+currentImage.attr('height') / 2);
     currentImage.attr('transform', `translate(${x}, ${y}) scale(1.15) translate(${-x}, ${-y})`);
 
-    showTooltip(tooltip, tipImg, tipName, tipDates, d, visits);
-
-    tooltip.style('display', 'block'); // Show first to get dimensions
-    await positionTooltip(tooltip, event.currentTarget, 10);
+    if (!await showTooltip(tooltip, tipImg, tipName, tipDates, d, visits)) return;
+    await positionTooltip(tooltip, currentImage.node(), 10);
   });
 
   // Hide tooltip when tapping outside
