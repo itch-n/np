@@ -14,8 +14,8 @@ const CONFIG = {
   height: 500,
   simulationIterations: 30,
   parkRadius: {
-    lower48: 14,
-    others: 10
+    lower48: 13,
+    others: 9
   },
   animationDuration: 1000, // Duration in ms for counter and reveal animations
   animationStartDelay: 300 // Delay in ms before starting reveal animation
