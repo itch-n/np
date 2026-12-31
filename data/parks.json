@@ -330,6 +330,14 @@
     "state": "WA"
   },
   {
+    "name": "Ocmulgee Mounds National Park",
+    "parkCode": "ocmu",
+    "latitude": "32.83816576",
+    "longitude": "-83.60224853",
+    "state": "GA",
+    "_comment": "NPS API still lists it as Ocmulgee Mounds National Historical Park"
+  },
+  {
     "name": "Olympic National Park",
     "parkCode": "olym",
     "latitude": "47.80392754",
