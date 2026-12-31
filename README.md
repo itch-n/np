@@ -175,9 +175,9 @@ If coordinates need adjustment to avoid overlap or water placement, document the
 }
 ```
 
-You must also add a park emblem image at `img/np/{parkCode}.png` (96x103px PNG). Without it the park will silently disappear from the map - the code hides missing emblems rather than showing a broken image.
+You must also add a park emblem image at `img/np/{parkCode}.png` (288x309px PNG). Without it the park will silently disappear from the map - the code hides missing emblems rather than showing a broken image.
 
-If official emblem art isn't available yet, generate a placeholder with Gemini: pass two or three existing emblems from the same region as style references, ask for the same shield layout with the park name and "NATIONAL PARK • {STATE}", then flood-fill the white background to transparent and resize to 96x103. Replace it once the official art is out.
+If official emblem art isn't available yet, generate a placeholder with Gemini: pass two or three existing emblems from the same region as style references, ask for the same shield layout with the park name and "NATIONAL PARK • {STATE}", then flood-fill the white background to transparent and resize to 288x309. Replace it once the official art is out.
 
 Alaska, Hawaii, and territory parks are automatically rendered at a smaller radius - no special handling needed.
 
