@@ -152,14 +152,13 @@ def apply_duotone(img: Image.Image, target: tuple[int, int, int]) -> Image.Image
     return result
 
 
-def fit_to_canvas(img: Image.Image, size: int = 160, margin: float = 0.04) -> Image.Image:
-    """Crop to the ink and centre it with a uniform margin so every card shows the stamp at the same scale."""
+def fit_to_canvas(img: Image.Image, size: int = 160) -> Image.Image:
+    """Crop to the ink so every stamp fills the canvas; spacing around it is set in CSS."""
     bbox = img.getchannel("A").point(lambda a: 255 if a > ALPHA_FLOOR else 0).getbbox()
     if not bbox:
         return img
     ink = img.crop(bbox)
-    inner = round(size * (1 - 2 * margin))
-    scale = inner / max(ink.size)
+    scale = size / max(ink.size)
     ink = ink.resize((max(1, round(ink.width * scale)), max(1, round(ink.height * scale))), Image.LANCZOS)
     canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     canvas.paste(ink, ((size - ink.width) // 2, (size - ink.height) // 2))

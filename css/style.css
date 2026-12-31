@@ -570,7 +570,8 @@ image.place.visited {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 4px;
+  /* Stamp PNGs are cropped edge to edge, so all breathing room lives here */
+  padding: calc(2px + 2%);
   position: relative;
   animation: fadeIn var(--transition-base);
   backface-visibility: hidden;
