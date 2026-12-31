@@ -14,6 +14,7 @@ Modes:
 Usage:
     GEMINI_API_KEY=key uv run scripts/clean_stamps.py         # process scripts/
     uv run scripts/clean_stamps.py --recolor                   # recolor existing stamps
+    uv run scripts/clean_stamps.py --refit                     # normalise padding of existing stamps
     GEMINI_API_KEY=key uv run scripts/clean_stamps.py --color 009E54  # override color
 
 Name raw photos as YYYYMMDD-{parkCode}.ext so the regional colour is auto-selected.
@@ -96,6 +97,7 @@ PARK_REGION = {
 FALLBACK_COLOR = (237, 112, 49)  # #ED7031 - used when park not in PARK_REGION
 INK_FLOOR = 0.06  # ink fraction below which pixel is transparent
 INK_RAMP  = 0.16  # ramp width: full opacity at floor + ramp
+ALPHA_FLOOR = 24  # faint specks below this opacity don't count towards the stamp's bounds
 # ─────────────────────────────────────────────────────────────────────────────
 
 PROMPT = (
@@ -150,11 +152,26 @@ def apply_duotone(img: Image.Image, target: tuple[int, int, int]) -> Image.Image
     return result
 
 
+def fit_to_canvas(img: Image.Image, size: int = 160, margin: float = 0.04) -> Image.Image:
+    """Crop to the ink and centre it with a uniform margin so every card shows the stamp at the same scale."""
+    bbox = img.getchannel("A").point(lambda a: 255 if a > ALPHA_FLOOR else 0).getbbox()
+    if not bbox:
+        return img
+    ink = img.crop(bbox)
+    inner = round(size * (1 - 2 * margin))
+    scale = inner / max(ink.size)
+    ink = ink.resize((max(1, round(ink.width * scale)), max(1, round(ink.height * scale))), Image.LANCZOS)
+    canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    canvas.paste(ink, ((size - ink.width) // 2, (size - ink.height) // 2))
+    return canvas
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 parser = argparse.ArgumentParser(description="Clean NPS passport cancellation stamps")
 parser.add_argument("--color", metavar="RRGGBB", help="Override regional color (hex, no #)")
 parser.add_argument("--recolor", action="store_true", help="Reapply regional colors to img/cancellations/")
+parser.add_argument("--refit", action="store_true", help="Normalise padding of img/cancellations/ without recolouring")
 args = parser.parse_args()
 
 color_override = None
@@ -173,10 +190,18 @@ if args.recolor:
         target = get_target_color(park_code, color_override)
         region = PARK_REGION.get(park_code, "unknown") if park_code else "unknown"
         img = Image.open(stamp_path).convert("RGBA")
-        img = apply_duotone(img, target)
+        img = fit_to_canvas(apply_duotone(img, target))
         print(f"{stamp_path.name}: {park_code or '?'} ({region}) → #{target[0]:02X}{target[1]:02X}{target[2]:02X}")
         img.save(stamp_path, "PNG")
     print(f"\nDone {len(stamps)} stamps in {cancellations_dir}")
+    sys.exit(0)
+
+if args.refit:
+    cancellations_dir = scripts_dir.parent / "img" / "cancellations"
+    stamps = sorted(cancellations_dir.glob("[!.]*.png"))
+    for stamp_path in stamps:
+        fit_to_canvas(Image.open(stamp_path).convert("RGBA")).save(stamp_path, "PNG")
+    print(f"Refit {len(stamps)} stamps in {cancellations_dir}")
     sys.exit(0)
 
 # Normal mode: process raw photos in scripts/
@@ -223,7 +248,7 @@ for image_path in images:
 
     img = Image.open(io.BytesIO(image_part.inline_data.data)).convert("RGBA")
     img = img.resize((160, 160), Image.LANCZOS)
-    img = apply_duotone(img, target)
+    img = fit_to_canvas(apply_duotone(img, target))
 
     output_path = scripts_dir / f"{image_path.stem}_clean.png"
     img.save(output_path, "PNG")
