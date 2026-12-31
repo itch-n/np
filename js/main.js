@@ -14,8 +14,8 @@ const CONFIG = {
   height: 500,
   simulationIterations: 30,
   parkRadius: {
-    lower48: 13,
-    others: 9
+    lower48: 12,
+    others: 8
   },
   animationDuration: 1000, // Duration in ms for counter and reveal animations
   animationStartDelay: 300 // Delay in ms before starting reveal animation
@@ -79,7 +79,7 @@ function runForceSimulation(nodes, config) {
   const sim = d3.forceSimulation(nodes)
     .force('x', d3.forceX(d => d.px).strength(0.8))
     .force('y', d3.forceY(d => d.py).strength(0.8))
-    .force('collide', d3.forceCollide().radius(d => d.r * 0.7))
+    .force('collide', d3.forceCollide().radius(d => d.r * 0.85))
     .stop();
 
   for (let i = 0; i < config.simulationIterations; i++) {
